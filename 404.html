@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0B0B0D" />
+    <title>Mazda3 OBD переехал</title>
+    <link rel="canonical" href="https://mazda3-obd.github.io/mazda3obd/" />
+    <noscript><meta http-equiv="refresh" content="0; url=https://mazda3-obd.github.io/mazda3obd/" /></noscript>
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0b0b0d; color: #c9c9cf; font: 16px/1.5 -apple-system, system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+      a { color: #ff4d5e; }
+    </style>
+    <script>
+      // Mazda3 OBD переехал на mazda3-obd.github.io/mazda3obd.
+      // Данные приложения в браузере привязаны к адресу, поэтому страница передаёт их новому сайту
+      // во фрагменте адреса (#import=…, на сервер не отправляется); новый сайт спросит, переносить ли.
+      (function () {
+        var NEW = 'https://mazda3-obd.github.io/mazda3obd/';
+        var url = NEW;
+        try {
+          var data = {};
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('mazda3obd.') === 0 && k !== 'mazda3obd.movedStamp') data[k] = localStorage.getItem(k);
+          }
+          if (Object.keys(data).length) {
+            var stamp = localStorage.getItem('mazda3obd.movedStamp');
+            if (!stamp) localStorage.setItem('mazda3obd.movedStamp', (stamp = 'old-' + Date.now()));
+            var bytes = new TextEncoder().encode(JSON.stringify({ v: 1, stamp: stamp, data: data }));
+            var bin = '';
+            for (var j = 0; j < bytes.length; j += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(j, j + 8192));
+            url = NEW + '#import=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+          }
+        } catch (e) {}
+        location.replace(url);
+      })();
+      // Старый service worker больше не нужен.
+      if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+    </script>
+  </head>
+  <body>
+    <p>Mazda3 OBD переехал на новый адрес:<br /><a href="https://mazda3-obd.github.io/mazda3obd/">mazda3-obd.github.io/mazda3obd</a></p>
+  </body>
+</html>
